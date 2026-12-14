@@ -65,7 +65,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await gp.goto(base); await gp.fill('#lid', 'MS001'); await gp.fill('#lpw', 'Guard#Pass1'); await gp.click('#lbtn'); await gp.waitForSelector('#app', { state: 'visible' }); await wait(900);
   ok(/Terminal Rondaan Pegawai/.test(await gp.textContent('#c')), 'pegawai terus ke Guard Mobile Terminal');
   ok(await gp.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'paparan telefon tiada limpahan mendatar');
-  const navs = await gp.$$eval('#nav a', a => a.map(x => x.textContent)); ok(navs.length === 4 && !navs.some(n => /Settings|Tetapan|HR|Roster|Premises/.test(n)), 'menu pegawai terhad (tiada Tetapan/HR/Roster): ' + navs.join(', '));
+  const navs = await gp.$$eval('#nav a', a => a.map(x => x.textContent)); ok(navs.length === 3 && !navs.some(n => /Settings|Tetapan|HR|Roster|Premises/.test(n)), 'menu pegawai terhad (tiada Tetapan/HR/Roster): ' + navs.join(', '));
   ok(await gp.evaluate(() => !document.querySelector('#nav').textContent.includes('Tetapan')), 'pegawai tiada akses halaman tukar kata laluan');
   const r = await gp.evaluate(() => rpc('setPin', { target: 'x', pin: 'Abcdefgh1', confirm: 'Abcdefgh1' })); ok(r === null, 'pegawai tidak boleh memanggil setPin (ditolak pelayan)');
   await gp.evaluate(() => doClock('in')); await wait(900); ok(/AKTIF BERTUGAS/.test(await gp.textContent('#c')), 'Clock In berjaya, status AKTIF BERTUGAS');

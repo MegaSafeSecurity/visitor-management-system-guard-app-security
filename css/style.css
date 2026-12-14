@@ -201,13 +201,18 @@ td { padding:11px 14px; font-size:12.5px; }
   #off { top:60px; }
 }
 @media(max-width:390px) {
-  .brand-stack b { font-size:10px; }
-  .brand-stack small { font-size:5.5px; }
-  #psel { width:86px; }
-  #sir { width:32px; min-width:32px; }
-  #bell { width:28px; }
-  .av { width:25px; height:25px; }
-  .tr>button.ghost:last-child { padding-inline:6px; }
+  header.top { padding-inline:6px; gap:4px; }
+  .tl { gap:4px; }
+  .tl img { height:28px; }
+  .brand-stack b { font-size:9px; }
+  .brand-stack small { font-size:5px; letter-spacing:.08em; }
+  .tr { gap:4px; }
+  #psel { width:78px; }
+  #sir { width:30px; min-width:30px; }
+  #bell { width:26px; }
+  .av { width:24px; height:24px; }
+  #menu { width:30px; height:30px; }
+  .tr>button.ghost:last-child { padding-inline:4px; font-size:9px; }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }

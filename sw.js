@@ -1,5 +1,5 @@
 // Service worker: cangkang aplikasi tersedia luar talian (untuk mod Kunci Pas Luar Talian)
-const V = 'megasafe-v5.0';
+const V = 'megasafe-v5.1.0';
 const SHELL = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/config.js', 'manifest.json', 'img/logo.png', 'img/icon-192.png', 'img/icon-512.png'];
 const CDN = ['https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'];
 self.addEventListener('install', e => {

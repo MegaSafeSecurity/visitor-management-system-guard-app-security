@@ -1,4 +1,4 @@
-# Mega Safe Security Services Sdn Bhd — Guard Tour · VMS · Security Log Book (v5.0)
+# MEGA SAFE — SECURITY SERVICES SDN BHD | Guard Tour · VMS · Security Log Book (v5.1.0)
 
 Sistem pengawal keselamatan: rondaan QR checkpoint dengan alarm, daftar pelawat (VMS), log book bergambar, kehadiran,
 roster syif, aduan, SOS/ancaman, log audit, 2FA dan Google Maps. Pangkalan data ialah **Google Sheet** anda sendiri.
@@ -110,9 +110,10 @@ curl -X POST "URL_WEBAPP/exec" -H "Content-Type: text/plain" \
 ## Pembangunan (VS Code)
 
 ```bash
-npm install
+npm ci
 npm run check      # bina apps-script/Index.html + semak sintaks
-npm test           # + 86 ujian backend + 43 ujian pelayar (Chromium, perlu: npx playwright install chromium)
+npx playwright install chromium
+npm test           # semakan sintaks + 86 ujian backend + ujian pelayar Chromium
 npm run push       # clasp push ke Apps Script (salin .clasp.json.example ke .clasp.json, isi scriptId)
 ```
 Selepas ubah `index.html`, `css/` atau `js/app.js` jalankan `npm run build` supaya `apps-script/Index.html` dikemas kini.
@@ -126,3 +127,12 @@ Selepas ubah `index.html`, `css/` atau `js/app.js` jalankan `npm run build` supa
 - Kunci Pas: sesetengah pelayar menyekat WebAuthn dalam iframe; sistem jatuh balik kepada PIN peranti.
 - Kuota Google: emel amaran ~100/hari (akaun percuma); polling ramai pegawai serentak sesuai untuk puluhan pegawai, bukan ratusan.
 - Pustaka pengimbas QR dimuat dari CDN (jsDelivr/cdnjs) dan di-cache oleh service worker selepas pembukaan pertama dalam talian.
+
+
+## Reka bentuk UI/UX v5.1
+- Tajuk jenama dipaparkan sebagai **MEGA SAFE**, dengan **SECURITY SERVICES SDN BHD** pada baris descriptor di bawahnya.
+- Dashboard menggunakan hierarki yang lebih jelas, kad KPI yang konsisten, jadual lebih mudah dibaca, medan borang lebih besar dan navigasi responsif.
+- Login mempunyai label medan yang jelas, fokus papan kekunci dan mesej status yang boleh dibaca pembaca skrin.
+- Panduan reka bentuk: `docs/design-system/mega-safe-app-ui-ux.md`.
+- Arahan untuk ejen coding: `AGENTS.md`.
+- CI menjalankan ujian backend dan aliran browser Playwright pada setiap push/PR serta setiap hari.

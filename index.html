@@ -1,44 +1,45 @@
 <!DOCTYPE html>
 <html lang="ms"><head><base target="_top"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a1a3a">
-<title>Mega Safe Security Services Sdn Bhd</title>
-<link rel="icon" href="img/logo.png">
+<meta name="theme-color" content="#0a1728">
+<title>MEGA SAFE | SECURITY SERVICES SDN BHD — Guard Tour &amp; VMS</title>
+<meta name="description" content="MEGA SAFE Guard Tour, Visitor Management System and Security Log Book for security operations."><link rel="icon" href="img/logo.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 </head><body>
-<div id="alm"><span id="almT"></span><span><button onclick="goPage('term')">Imbas checkpoint sekarang</button></span></div>
+<div id="alm" role="alert" aria-live="assertive"><span id="almT"></span><span><button onclick="goPage('term')">Imbas checkpoint sekarang</button></span></div>
 
 <div id="login"><div class="lb">
-  <img data-logo src="img/logo.png" alt="Mega Safe">
-  <h2>Mega Safe Security Services Sdn Bhd</h2>
-  <p>Guard Tour, Visitor Register &amp; Security Log Book</p>
-  <div id="s1"><input id="lid" placeholder="No Staf / admin" autocomplete="username" autocapitalize="off"><input id="lpw" type="password" placeholder="Kata laluan" autocomplete="current-password"></div>
-  <div id="s2" style="display:none"><label>Kod 2FA (6 digit, aplikasi Authenticator)</label><input id="lotp" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"></div>
+  <img data-logo src="img/logo.png" alt="Logo MEGA SAFE">
+  <h2>MEGA SAFE</h2>
+  <p class="login-subbrand">SECURITY SERVICES SDN BHD</p>
+  <p>Guard Tour · Visitor Register · Security Log Book</p>
+  <div id="s1"><label for="lid">No. Staf / Admin</label><input id="lid" aria-label="No. Staf / Admin" placeholder="Masukkan No. Staf atau admin" autocomplete="username" autocapitalize="off"><label for="lpw">Kata Laluan</label><input id="lpw" type="password" placeholder="Masukkan kata laluan" autocomplete="current-password"></div>
+  <div id="s2" style="display:none"><label for="lotp">Kod 2FA (6 digit, aplikasi Authenticator)</label><input id="lotp" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"></div>
   <button id="lbtn" type="button" class="gold" style="width:100%">Log Masuk</button>
   <button id="loff" type="button" class="ghost" style="width:100%;margin-top:8px;display:none">Masuk Luar Talian (Kunci Pas)</button>
-  <div id="lmsg"></div>
+  <div id="lmsg" role="status" aria-live="polite"></div>
 </div></div>
 
 <div id="app">
-  <div id="off">Mod luar talian: imbasan, SOS dan log disimpan pada peranti dan dihantar apabila anda log masuk dalam talian.</div>
+  <div id="off" role="status" aria-live="polite">Mod luar talian: imbasan, SOS dan log disimpan pada peranti dan dihantar apabila anda log masuk dalam talian.</div>
   <header class="top">
-    <div class="tl"><button id="menu" class="ghost s" onclick="sd.classList.toggle('o')">☰</button><img data-logo src="img/logo.png" alt=""><b>MEGA SAFE</b></div>
+    <div class="tl"><button id="menu" class="ghost s" type="button" aria-label="Buka menu navigasi" aria-controls="sd" aria-expanded="false" onclick="sd.classList.toggle('o');this.setAttribute('aria-expanded',sd.classList.contains('o'))">☰</button><img data-logo src="img/logo.png" alt=""><span class="brand-stack"><b>MEGA SAFE</b><small>SECURITY SERVICES SDN BHD</small></span></div>
     <div class="tr">
       <select id="psel" title="Premis" onchange="setPSel(this.value)"></select>
-      <button class="ghost s" id="sir" onclick="beep(3)">🔊 Uji Siren</button>
+      <button class="ghost s" id="sir" aria-label="Uji siren" title="Uji siren" onclick="beep(3)">🔊 Uji Siren</button>
       <span id="clk"></span>
-      <button id="bell" onclick="goPage('reports')" title="Ancaman terbuka">🔔<i id="bn" style="display:none">0</i></button>
+      <button id="bell" aria-label="Ancaman terbuka" onclick="goPage('reports')" title="Ancaman terbuka">🔔<i id="bn" style="display:none">0</i></button>
       <span class="av" id="av">A</span>
       <span class="who"><b id="usr"></b><small id="rol"></small></span>
       <button class="ghost s" onclick="doLogout()">Keluar</button>
     </div>
   </header>
-  <aside id="sd"><nav id="nav"></nav><div class="ft">Mega Safe v5.0<br><span class="g">Disambung ke Google Sheets</span></div></aside>
-  <main id="c"></main>
+  <aside id="sd" aria-label="Menu utama"><nav id="nav"></nav><div class="ft">MEGA SAFE v5.1<br><span class="g">Disambung ke Google Sheets</span></div></aside>
+  <main id="c" tabindex="-1" aria-label="Kandungan utama"></main>
 </div>
-<div id="md"><div id="mb"></div></div><div id="toast"></div>
+<div id="md" role="dialog" aria-modal="true" aria-label="Dialog aplikasi"><div id="mb"></div></div><div id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>

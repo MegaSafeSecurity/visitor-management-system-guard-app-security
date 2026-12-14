@@ -1,4 +1,4 @@
-# Mega Safe Security Services Sdn Bhd — Guard Tour · VMS · Security Log Book (v5.0)
+# MEGA SAFE — SECURITY SERVICES SDN BHD | Guard Tour · VMS · Buku Log Keselamatan (v5.1.0)
 
 Sistem pengawal keselamatan: rondaan QR checkpoint dengan alarm, daftar pelawat (VMS), log book bergambar, kehadiran,
 roster syif, aduan, SOS/ancaman, log audit, 2FA dan Google Maps. Pangkalan data ialah **Google Sheet** anda sendiri.
@@ -50,7 +50,7 @@ Ujian pantas: buka `URL/exec?ping=1`, mesti keluar `OK`.
 
 1. Buka `js/config.js`, pastikan `MEGASAFE_API` ialah URL `/exec` anda.
 2. Cipta repositori GitHub, muat naik **semua fail** (kecuali `node_modules`).
-   - Dengan VS Code: `git init`, `git add .`, `git commit -m "Mega Safe v5.0"`, `git remote add origin …`, `git push -u origin main`.
+   - Dengan VS Code: `git init`, `git add .`, `git commit -m "MEGA SAFE v5.1.0"`, `git remote add origin …`, `git push -u origin main`.
 3. GitHub: **Settings > Pages > Source: Deploy from a branch > main / (root)**.
 4. Buka `https://<akaun>.github.io/<repo>/`. Skrin log masuk memaparkan logo dan "Pelayan sedia" (hijau) jika sambungan ke Apps Script berjaya.
    Jika merah, semak URL dalam `js/config.js` dan pastikan deployment *Anyone* + versi terkini.
@@ -60,9 +60,9 @@ Pilihan: boleh juga buka terus URL `/exec` Apps Script (antara muka sama, tanpa 
 
 ## C. Mula guna
 
-1. **Manage Premises & QR**: tambah premis + alamat (koordinat Google Maps dijana automatik), tambah checkpoint (isi *Urutan*), cetak QR.
-2. **HR Master**: tambah pegawai (No Staf = ID log masuk, kata laluan awal min 8 aksara). Apabila HR menukar nama/premis, semua modul mengikut.
-3. **Duty Roster & Report**: tetapkan syif. Pegawai hanya boleh Clock In/imbas dalam waktu syif (toleransi 30 minit).
+1. **Pengurusan Premis & QR**: tambah premis + alamat (koordinat Google Maps dijana automatik), tambah checkpoint (isi *Urutan*), cetak QR.
+2. **Pengurusan HR**: tambah pegawai (No Staf = ID log masuk, kata laluan awal min 8 aksara). Apabila HR menukar nama/premis, semua modul mengikut.
+3. **Jadual Tugas & Laporan**: tetapkan syif. Pegawai hanya boleh Clock In/imbas dalam waktu syif (toleransi 30 minit).
 4. **Duty Roster > Alarm Rondaan**: **hanya admin** menetapkan selang rondaan (minit) dan **berapa lama alarm berbunyi** (saat).
 5. **Tetapan & Kata Laluan**: emel amaran ancaman, Google Maps API key (pilihan), aktifkan 2FA pegawai.
 
@@ -81,7 +81,7 @@ Pilihan: boleh juga buka terus URL `/exec` Apps Script (antara muka sama, tanpa 
 
 ## Pegawai tanpa data mudah alih (Kunci Pas Luar Talian)
 
-Guard Mobile Terminal > **Kunci Pas Luar Talian** > Daftar (semasa dalam talian). Selepas itu, tanpa internet pegawai boleh tekan
+Terminal Rondaan > **Kunci Pas Luar Talian** > Daftar (semasa dalam talian). Selepas itu, tanpa internet pegawai boleh tekan
 **Masuk Luar Talian** pada skrin log masuk (biometrik/PIN peranti). Imbasan QR, SOS dan log disimpan pada peranti dan
 **dihantar automatik** apabila dalam talian. Alarm rondaan terus berbunyi luar talian. Pelayan menyemak tandatangan QR, waktu syif
 dan had 24 jam semasa penyegerakan. Pasang ke skrin utama telefon (Add to Home Screen) supaya aplikasi dibuka tanpa internet.
@@ -105,14 +105,15 @@ curl -X POST "URL_WEBAPP/exec" -H "Content-Type: text/plain" \
 
 - Lupa kata laluan admin: menu Sheet **Mega Safe > 2. Tetapkan kata laluan Admin** (pemilik skrip sahaja).
 - Hilang telefon/kod 2FA admin: menu **4. Reset 2FA Admin**.
-- Pegawai hilang telefon: Tetapan > tukar kata laluan / nyahaktif 2FA, atau tandakan *Inactive* di HR Master.
+- Pegawai hilang telefon: Tetapan > tukar kata laluan / nyahaktif 2FA, atau tandakan *Inactive* di Pengurusan HR.
 
 ## Pembangunan (VS Code)
 
 ```bash
-npm install
+npm ci
 npm run check      # bina apps-script/Index.html + semak sintaks
-npm test           # + 86 ujian backend + 43 ujian pelayar (Chromium, perlu: npx playwright install chromium)
+npx playwright install chromium
+npm test           # semakan sintaks + 86 ujian backend + ujian pelayar Chromium
 npm run push       # clasp push ke Apps Script (salin .clasp.json.example ke .clasp.json, isi scriptId)
 ```
 Selepas ubah `index.html`, `css/` atau `js/app.js` jalankan `npm run build` supaya `apps-script/Index.html` dikemas kini.
@@ -121,8 +122,17 @@ Selepas ubah `index.html`, `css/` atau `js/app.js` jalankan `npm run build` supa
 
 - **Bukan WebSocket sebenar**: Apps Script tidak boleh menjadi pelayan WebSocket. Dashboard dan siren dikemas kini melalui *polling* setiap 5 saat (admin) / 8 saat (pegawai), jadi ada kelewatan sehingga ~5 saat. WebSocket sebenar memerlukan pelayan sendiri (cth. Firebase atau Cloud Run).
 - **E2EE** hanya meliputi modul Komunikasi. Rekod lain dilindungi HTTPS + kawalan akses, tetapi pemilik Google Sheet boleh membacanya (jangan kongsi Sheet). Rahsia TOTP pegawai disimpan dalam tab `Guards`.
-- **Payroll** tidak dibina (skrin "HR & Payroll" dalam gambar ialah data contoh). HR Master meliputi pegawai, roster, 2FA, kehadiran dan aduan.
+- **Payroll** tidak dibina (skrin "HR & Payroll" dalam gambar ialah data contoh). Pengurusan HR meliputi pegawai, roster, 2FA, kehadiran dan aduan.
 - **IP pengguna** tidak boleh dibaca oleh Apps Script; log audit merekod maklumat peranti (user-agent ringkas).
 - Kunci Pas: sesetengah pelayar menyekat WebAuthn dalam iframe; sistem jatuh balik kepada PIN peranti.
 - Kuota Google: emel amaran ~100/hari (akaun percuma); polling ramai pegawai serentak sesuai untuk puluhan pegawai, bukan ratusan.
 - Pustaka pengimbas QR dimuat dari CDN (jsDelivr/cdnjs) dan di-cache oleh service worker selepas pembukaan pertama dalam talian.
+
+
+## Reka bentuk UI/UX v5.1
+- Tajuk jenama dipaparkan sebagai **MEGA SAFE**, dengan **SECURITY SERVICES SDN BHD** pada baris descriptor di bawahnya.
+- Dashboard menggunakan hierarki yang lebih jelas, kad KPI yang konsisten, jadual lebih mudah dibaca, medan borang lebih besar dan navigasi responsif.
+- Login mempunyai label medan yang jelas, fokus papan kekunci dan mesej status yang boleh dibaca pembaca skrin.
+- Panduan reka bentuk: `docs/design-system/mega-safe-app-ui-ux.md`.
+- Arahan untuk ejen coding: `AGENTS.md`.
+- CI menjalankan ujian backend dan aliran browser Playwright pada setiap push/PR serta setiap hari.

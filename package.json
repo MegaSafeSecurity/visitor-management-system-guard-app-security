@@ -1,8 +1,8 @@
 {
   "name": "megasafe-guard-system",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "private": true,
-  "description": "Mega Safe Security Services Sdn Bhd - Guard Tour, VMS & Security Log Book (GitHub Pages + Google Apps Script)",
+  "description": "MEGA SAFE — Security Services SDN BHD: Guard Tour, Visitor Management System and Security Log Book",
   "scripts": {
     "build": "node scripts/build.js",
     "check": "node scripts/build.js && node scripts/check.js",
@@ -10,10 +10,12 @@
     "login": "clasp login",
     "push": "node scripts/build.js && clasp push",
     "deploy": "clasp deploy --description release",
-    "open": "clasp open"
+    "open": "clasp open",
+    "test:backend": "node scripts/build.js && node scripts/check.js && node tests/harness.js",
+    "test:ui": "node scripts/build.js && node tests/ui.test.js"
   },
   "devDependencies": {
     "@google/clasp": "^2.4.2",
-    "playwright": "^1.45.0"
+    "playwright": "1.66.0"
   }
 }

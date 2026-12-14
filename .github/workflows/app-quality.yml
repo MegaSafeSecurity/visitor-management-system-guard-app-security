@@ -1,0 +1,44 @@
+name: MEGA SAFE app quality
+
+on:
+  push:
+    branches: [main, uiux-vms-app-2026-12]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "29 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app-tests:
+    name: Build, backend and Playwright browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        # actions/checkout v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Set up Node.js
+        # actions/setup-node v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run build, security checks and browser flows
+        run: npm test
+      - name: Upload browser screenshots
+        if: always()
+        # actions/upload-artifact v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mega-safe-app-browser-screenshots
+          path: tests/shots/
+          if-no-files-found: ignore
+          retention-days: 14

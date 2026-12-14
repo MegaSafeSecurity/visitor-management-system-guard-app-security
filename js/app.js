@@ -66,10 +66,10 @@ const DAYN = ['', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'
 /* ================= NAVIGASI ================= */
 const NAV = [
   { h: 'MENU UTAMA' },
-  { k: 'dash', t: 'Dashboard (Overview)', r: 'a', c: 'g' }, { k: 'map', t: 'Central Monitoring', r: 'a' }, { k: 'Attendance', t: 'Attendance Record', r: 'ag' },
-  { k: 'reports', t: 'Active Reports / View', r: 'a' }, { k: 'term', t: 'Guard Mobile Terminal', r: 'ag', c: 'g' }, { k: 'Visitors', t: 'Visitor Register (VMS)', r: 'ag' }, { k: 'logs', t: 'Security Log Book', r: 'ag' },
+  { k: 'dash', t: 'Dashboard', r: 'a', c: 'g' }, { k: 'map', t: 'Pemantauan Pusat', r: 'a' }, { k: 'Attendance', t: 'Rekod Kehadiran', r: 'a' },
+  { k: 'reports', t: 'Laporan & Ancaman', r: 'a' }, { k: 'term', t: 'Terminal Rondaan', r: 'ag', c: 'g' }, { k: 'Visitors', t: 'Daftar Pelawat (VMS)', r: 'ag' }, { k: 'logs', t: 'Buku Log Keselamatan', r: 'ag' },
   { h: 'PENGURUSAN & HR', r: 'a' },
-  { k: 'hr', t: 'HR Master', r: 'a', c: 'o' }, { k: 'manage', t: 'Manage Premises & QR', r: 'a' }, { k: 'roster', t: 'Duty Roster & Report', r: 'a' }, { k: 'settings', t: 'Tetapan & Kata Laluan', r: 'a', c: 'x' }];
+  { k: 'hr', t: 'Pengurusan HR', r: 'a', c: 'o' }, { k: 'manage', t: 'Pengurusan Premis & QR', r: 'a' }, { k: 'roster', t: 'Jadual Tugas & Laporan', r: 'a' }, { k: 'settings', t: 'Tetapan & Kata Laluan', r: 'a', c: 'x' }];
 const TITLES = {}; NAV.forEach(n => { if (n.k) TITLES[n.k] = n.t; });
 function buildNav() {
   const role = U.role === 'admin' ? 'a' : 'g'; let h = '', pend = '';
@@ -87,7 +87,7 @@ function buildNav() {
 function setPSel(v) { PSEL = v; SELP = v || SELP; goPage(PAGE); }
 const curPrem = () => U.role === 'admin' ? (PSEL || PREM[0] || '') : U.premise;
 async function goPage(k) {
-  PAGE = k; sd.classList.remove('o');
+  PAGE = k; sd.classList.remove('o'); const menuButton = $('#menu'); if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === k));
   $('#c').innerHTML = '<div class="card mut">Memuatkan...</div>'; window.scrollTo(0, 0);
   const f = { dash: showDash, map: showMap, term: showTerm, settings: showSettings, reports: showReports, hr: showHR, manage: showManage, roster: showRoster, logs: showLogs, Attendance: () => showSheet('Attendance'), Visitors: () => showSheet('Visitors') }[k];
